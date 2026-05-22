@@ -1,20 +1,17 @@
 import { Library } from "./library.js";
 import { Quotebook } from "./book.js";
 
-export async function get_connections_of_a_question(theka, topic, question) {
-  const libraryFolder = "urbotheka";
-  const question2 = "supermarket";
+export async function get_connections_of_a_question(theka, question) {
+  const library = await Library.fromLibraryFolder(theka);
 
-  const library = await Library.fromLibraryFolder(libraryFolder);
-
-  const answers = library.getAnswersToQuestion(question2);
-  const quotes = library.getQuotesToQuestion(question2);
+  const answers = library.getAnswersToQuestion(question);
+  const quotes = library.getQuotesToQuestion(question);
 
   // create a Quotebook from the Quote objects returned by library
   const quotebook = new Quotebook(quotes);
 
   // choose deepness (number of quotes), e.g. 10
-  const deepness = 100;
+  const deepness = 50;
 
   const { text, footnotes, title } = quotebook.buildText(true, deepness);
 
